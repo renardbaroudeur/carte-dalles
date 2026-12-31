@@ -1,0 +1,11 @@
+leisure=picnic_table
+tourism=picnic_site,viewpoint,attraction,museum,information,camp_pitch,camp_site,caravan_site,alpine_hut,wilderness_hut,guest_house,hostel,chalet,hotel,motel
+amenity=bench,toilets,drinking_water,fountain,water_point,shelter,parking,restaurant,fast_food,food_court,cafe,bar,pub,marketplace,pharmacy,hospital,doctors,clinic,shower,charging_station,atm
+natural=spring,peak,saddle,cave_entrance
+waterway=waterfall
+historic=castle,ruins,monument,archaeological_site,fort
+shop=convenience,greengrocer,deli,supermarket,bakery,farm,laundry,outdoor,sports
+railway=station,halt
+highway=bus_stop
+bivouac=yes
+atm=yes

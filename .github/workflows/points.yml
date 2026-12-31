@@ -1,0 +1,29 @@
+name: Extraire les points d'intérêt
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Nom de la version (brouillon)
+        required: true
+permissions:
+  contents: read
+jobs:
+  points:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions: {contents: write}
+    env: {GH_TOKEN: "${{ github.token }}", V: "${{ inputs.version }}"}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with: {persist-credentials: false}
+      - run: sudo apt-get update -q && sudo apt-get install -yq osmium-tool
+      - run: |
+          curl -sSfL --retry 5 --retry-all-errors -o carte.osm.pbf https://download.geofabrik.de/europe/france-latest.osm.pbf
+          curl -sSfL --retry 5 -o carte.md5 https://download.geofabrik.de/europe/france-latest.osm.pbf.md5
+          echo "$(cut -d' ' -f1 carte.md5)  carte.osm.pbf" | md5sum -c
+          mkdir points && bash points-extraire.sh carte.osm.pbf points
+          du -sh points; ls points | wc -l; ls -lS points | head -12
+      # Jamais « latest » : Carte lit ses dalles dans la dernière version.
+      - run: |
+          gh release create "$V" -R "$GITHUB_REPOSITORY" --draft --latest=false --title "Points d'intérêt $V" --notes "© les contributeurs d'OpenStreetMap (ODbL 1.0). Fichiers de l'application Boussole."
+          gh release upload "$V" -R "$GITHUB_REPOSITORY" points/*
