@@ -1,6 +1,6 @@
 # carte-dalles
 
-Dalles de calcul d'itinéraires (`.rd5`, format BRouter) pour Auvergne-Rhône-Alpes, et la recette qui les fabrique.
+Dalles de calcul d'itinéraires (`.rd5`, format BRouter) pour la France, Corse comprise, et la recette qui les fabrique.
 Elles servent à l'application Android gratuite Carte. Les fichiers sont dans les [versions publiées](../../releases).
 
 ## Sources et licences
@@ -13,5 +13,5 @@ Les dalles sont une base dérivée d'OpenStreetMap, sous licence [ODbL 1.0](http
 
 ## Limites
 
-Hors d'Auvergne-Rhône-Alpes, les dalles sont vides ou incomplètes : un trajet ne peut pas passer par une région ou un pays voisin.
+Hors de France, les dalles sont vides ou incomplètes : un trajet ne peut pas passer par une région ou un pays voisin.
 Fournies sans garantie. Ne vous y fiez pas pour votre sécurité.
