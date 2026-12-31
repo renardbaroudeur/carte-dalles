@@ -24,7 +24,7 @@ echo "départements : $(ls tif | wc -l)"
 gdalbuildvrt -q france.vrt tif/*.tif
 
 carre() { # le carré de la NASA, réécrit là où l'IGN a une altitude
-  local z=$1 t; t=$(basename "$z" .SRTMGL1.hgt.zip); mkdir "$t"
+  local z=$1 t; t=$(basename "$z"); t=${t%%.*}; mkdir "$t"
   unzip -qo "$z" -d "$t" && gdal_translate -q "$t/$t.hgt" "$t/$t.tif" || return 255
   gdalwarp -q -r cubicspline -wm 256 "$2" "$t/$t.tif" || return 255
   gdal_translate -q -of SRTMHGT "$t/$t.tif" "$t/neuf.hgt" 2>/dev/null || { mkdir "$t/n"; gdal_translate -q -of SRTMHGT "$t/$t.tif" "$t/n/$t.hgt" && mv "$t/n/$t.hgt" "$t/neuf.hgt" || return 255; }
