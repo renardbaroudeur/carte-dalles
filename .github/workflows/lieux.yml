@@ -1,0 +1,28 @@
+name: Extraire les parkings et les lieux
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Nom de la version (brouillon)
+        required: true
+permissions:
+  contents: read
+jobs:
+  brouillon:
+    runs-on: ubuntu-24.04
+    permissions: {contents: write}
+    env: {GH_TOKEN: "${{ github.token }}", V: "${{ inputs.version }}"}
+    steps:
+      - run: gh release create "$V" -R "$GITHUB_REPOSITORY" --draft --title "Parkings et lieux $V" --notes "© les contributeurs d'OpenStreetMap (ODbL 1.0)."
+  lieux:
+    needs: brouillon
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with: {persist-credentials: false}
+      - run: sudo apt-get update -q && sudo apt-get install -yq osmium-tool; free -g; df -h .
+      - run: bash lieux.sh france europe/france E0_N35,E0_N40,E0_N45,E0_N50,E10_N35,E10_N40,E5_N35,E5_N40,E5_N45,W10_N35,W10_N45,W10_N50,W5_N35,W5_N40,W5_N45,W5_N50
+      - env: {GH_TOKEN: "${{ github.token }}", V: "${{ inputs.version }}"}
+        run: gh release upload "$V" -R "$GITHUB_REPOSITORY" france/lieux/*
