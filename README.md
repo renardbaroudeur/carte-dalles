@@ -6,7 +6,7 @@ Elles servent à l'application Android gratuite Carte. Les fichiers sont dans le
 ## Sources et licences
 
 - Chemins et routes : © les contributeurs d'[OpenStreetMap](https://www.openstreetmap.org/copyright), extraits par [Geofabrik](https://download.geofabrik.de/).
-- Relief : NASA SRTM 1 seconde d'arc (SRTMGL1), domaine public, copie de l'ESA.
+- Relief : BD ALTI® 25 m de l'IGN (Licence Ouverte 2.0) en France ; ailleurs, NASA SRTM 1 seconde d'arc (SRTMGL1), domaine public, copie de l'ESA.
 - Outil et profils : [BRouter](https://github.com/abrensch/brouter) 1.7.11, licence MIT (`profils/LICENCE-BROUTER`).
 
 Les dalles sont une base dérivée d'OpenStreetMap, sous licence [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).

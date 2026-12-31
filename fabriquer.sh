@@ -1,5 +1,6 @@
 #!/bin/bash
 # fabriquer.sh <nom> <chemins geofabrik, séparés par des virgules> <lat min> <lat max> <lon min> <lon max> : dalles dans <nom>/segments
+# IGN : départements dont le relief vient de la BD ALTI, ou « france » ; vide, relief de la NASA seul.
 # MEM (défaut 12G) : mémoire de Java ; DENSE (défaut true) : tables larges.
 set -euo pipefail
 R=$(cd "$(dirname "$0")" && pwd); P=$R/profils; nom=$1 geo=$2 a0=$3 a1=$4 o0=$5 o1=$6; MEM=${MEM:-12G} DENSE=${DENSE:-true}
@@ -22,6 +23,7 @@ relief() {
 export -f relief
 for ((a=a0;a<a1;a++)); do for ((o=o0;o<o1;o++)); do echo "$a $o"; done; done | xargs -P 4 -L 1 bash -c 'relief "$@"' _
 echo "carrés de relief : $(ls hgt | wc -l)"
+[ -z "${IGN:-}" ] || bash "$R/relief-ign.sh" hgt "$IGN"
 for ((a=(a0/5)*5;a<a1;a+=5)); do for ((o=((o0+180)/5)*5-180;o<o1;o+=5)); do
   lance ElevationRasterTileConverter "$(printf 'srtm_%02d_%02d' $(((o+180)/5+1)) $(((60-a)/5)))" hgt bef 1; done; done
 rm -r hgt; ls -l bef
